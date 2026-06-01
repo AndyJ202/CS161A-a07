@@ -1,193 +1,154 @@
 /******************************************************************************
 # Author:           Andy Joy
-# Assignment:       Assignment 3
-# Date:             05/05/2026
+# Assignment:       Assignment 7
+# Date:             06/01/2026
 # Description:      Calculator to find the fare for the Washington state
 #                   ferries.
 # Input:            Choice (char), numAdults (int), numSeniors (int),
 #                   numYouths (int), and numBikes (int).
 # Output:           Total fare (double) and difference for a free ticket on
 #                   next trip (double).
-# Sources:          Zybooks, 2.12 Output formatting.
+# Sources:          
 #******************************************************************************/
 #include <iostream>
 #include <iomanip>
 #include <cmath>
 using namespace std;
 
-//constants for MET values and MET_FACTOR
-const double CALS_FACTOR = 0.0175;
-const double MET_STEP = 6.6;
-const double MET_BOOT = 10.1;
-const double MET_PILATES = 3.7;
-const double MET_TAI = 3.3;
-const double MET_ZUMBA = 8.8;
+//Constants
+const double ASSINGMENTS_WEIGHT = 0.6;
+const double EXAMS_WEIGHT = 0.2;
 
-//function prototypes
-void welcome();
-void displayMenu();
-int readOption();
+//Function prototypes
+void WelcomeMessage();
 int readInt(string prompt);
-int exeOption(int userChoice, int weight, int minutes);
-int calcCalories(double metFactor, int weight, int minutes);
+double readScore(string prompt);
+double assignAverage(int numAssigns);
+double calcFinalScore(double assignAvg, double midterm, double final);
+char calcLetterGrade(double finalScore);
 
-//main function
-int main()
-{
-  //declare variables for input
-  int userChoice = 0;
-  //declare variables for all output and support structure
-  int totalCals = 0, weight = 0, minutes = 0;
-  //call welcome function
-  welcome();
-  //do while loop for menu
-  displayMenu();
-  userChoice = readOption();
-  while(userChoice != 6)
-    {
-      weight = readInt("Enter your weight in kilograms: ");
-      minutes = readInt("Enter number of minutes for this workout: ");
-      totalCals += exeOption(userChoice, weight, minutes);
-      cout << "Total calories burned so far = " << totalCals << " kcals\n" << endl;
-      displayMenu();
-      userChoice = readOption();
-    }
-  //display overall Summary for all activities
-  cout << "\nYour Workout Summary:" << endl;
-  cout << "Total Calories burned = " << totalCals << " kcals" << endl;
-  //print Thank you message
-  cout << "Thank you for using my program!" << endl;
+//Main function
+int main() {
 
-  //end program
+  int numAssigns = 0;
+  double assignAverageScore = 0.0;
+  double midtermExamScore = 0.0;
+  double finalExamScore = 0.0;
+  double numericFinalScore = 0.0;
+  char finalLetterGrade;
+
+  WelcomeMessage();
+
+  numAssigns = readInt("\nEnter the number of assignments (0 to 10): ");
+
+  while (numAssigns < 0 || numAssigns > 10) {
+    cout << "Illegal Value! Please try again!!" << endl;
+    numAssigns = readInt("Enter the number of assignments (0 to 10): ");
+  }
+  assignAverageScore = assignAverage(numAssigns);
+
+  midtermExamScore = readScore("\nEnter your midterm exam score: ");
+  finalExamScore = readScore("Enter your final exam score: ");
+
+  cout << fixed << setprecision(1);
+  numericFinalScore = calcFinalScore(assignAverageScore, midtermExamScore, finalExamScore);
+  finalLetterGrade = calcLetterGrade(numericFinalScore);
+  cout << "\nYour Final Numeric score is " << numericFinalScore << endl;
+  cout << "Your Final Grade is " << finalLetterGrade << endl;
+  cout << "\nThank you for using my Grade Calculator!" << endl;
+
+  //End program
   return 0;
 }
 
-//Name: welcome()
-//Desc: This function displays the welcome message
-//input: None
-//output: None
-//return: None
-void welcome()
-{
-  cout << "Welcome to your Workout Summary Program!" << endl;  cout << "MET Values for these activities:" << endl;
-  cout << "Step Aerobics = 6.6" << endl;
-  cout << "Bootcamp = 10.1" << endl;
-  cout << "Pilates = 3.7" << endl;
-  cout << "Tai Chi = 3.3" << endl;
-  cout << "Zumba = 8.8" << endl;
-  cout << endl << endl;
+//Welcome Message
+void WelcomeMessage() {
+  cout << "Welcome to my Final Grade Calculator!" << endl;
+  cout << "Please enter the following information and I will calculate your Final Numerical Grade and Letter Grade for you!" << endl;
+  cout << "The number of assignments must be between 0 and 10." << endl;
+  cout << "All scores entered must be between 0 and 4." << endl;
 }
 
-//Name: displayMenu()
-//Desc: This function displays the menu to the user
-//input: None
-//output: None
-//return: None
-void displayMenu()
-{
-  cout << "Choose a Workout option from below:" << endl;
-  cout << "1. Step Aerobics" << endl;
-  cout << "2. Bootcamp" << endl;
-  cout << "3. Pilates" << endl;
-  cout << "4. Tai Chi" << endl;
-  cout << "5. Zumba" << endl;
-  cout << "6. Quit" << endl;
-}
+//Integer input validation
+int readInt(string prompt){
+  int userVal = 0;
 
-//Name: readOption()
-//Desc: This function reads the userChoice and returns it
-//input: None
-//output: None
-//return: int userChoice
-int readOption()
-{
-  //get user input from user first
-  //call readInt to do data validation
-  int userChoice = readInt(">>");
-  //data validation loop
-  while(userChoice < 1 || userChoice > 6)
-  {
-    cout << "Invalid Choice! Please enter a number between 1 and 6." << endl;
-    userChoice = readOption();   
-  }
-  return userChoice;
-}
-
-//Name: readInt(string prompt)
-//Desc: This function reads an int, validates and returns it
-//input: None
-//output: Maybe error message
-//return: int tempVar
-int readInt(string prompt)
-{
-  int tempVar = 0;
   cout << prompt;
-  cin >> tempVar;
-  while(!cin)
-  {
-    cout << "Invalid input! Please try again!!" << endl;
+  cin >> userVal;
+
+  while (!cin) {
+    cout << "Illegal Value! Please try again!!" << endl;
     cin.clear();
     cin.ignore(100, '\n');
-    cin >> tempVar;
+    cin >> userVal;
   }
   cin.ignore(50, '\n');
-  return tempVar;
+  return userVal;
 }
 
-//Name: exeOption(int userChoice, int weight, int minutes)
-//Desc: This function takes the userChoice, the weight and minutes exercised from main. Then it sets the metFactor based on the the activity. Then it calls the calcCalories function to calculate the calories burned. And returns the totalCals to main()
-//input: int userChoice
-//output: Maybe error message
-//return: int totalCals
-int exeOption(int userChoice, int weight, int minutes)
-{
-  int totalCals = 0;
-  double metFactor = 0;
-  //check userChoice.
-  switch(userChoice)
-  {
-    case 1:
-      metFactor = MET_STEP;
-      break;
-    case 2:
-      metFactor = MET_BOOT;
-      break;
-    case 3:
-      metFactor = MET_PILATES;
-      break;
-    case 4:
-      metFactor = MET_TAI;
-      break;
-    case 5:
-      metFactor = MET_ZUMBA;
-      break;
-    case 6:
-      return 0;
-    default:
-      cout << "Invalid choice! Please try again!" << endl;
+//Integer input score validation. Like normal validation but also checks that valuue is 0-4 inclusive.
+double readScore(string prompt) {
+  double userVal = 0.0;
+
+  cout << prompt;
+  cin >> userVal;
+
+  while (!cin || userVal < 0 || userVal > 4) {
+    cout << "Illegal Score! Please try again!!" << endl;
+    cin.clear();
+    cin.ignore(100, '\n');
+    cout << prompt;
+    cin >> userVal;
   }
-  totalCals = calcCalories(metFactor, weight, minutes);
-  return totalCals;
+  cin.ignore(50, '\n');
+  return userVal;
 }
 
-//Name: calcCalories(metFator, weight, minutes)
-//Desc: This function takes the (metFator, weight, minutes) and calculates the calories burned. And returns the totalCals to exeOption
-//input: metFator, weight, minutes
-//output: Summary for that activity
-//return: int totalCals
-int calcCalories(double metFactor, int weight, int minutes)
-{
-  int totalCals = 0, totalMins = 0;
-  //calculate calories burned for this activity
-  //use the ceil function to round it up and store in an integer
-  //otherwise the calories will be truncated and not rounded.
-  int calsBurned = ceil(metFactor * CALS_FACTOR  * weight * minutes);
-  //calculate total minutes and total calories
-  totalMins += minutes;
-  totalCals += calsBurned;
-  //print current activity Summary
-  cout << "\nMET value for this activity = " << metFactor << endl;
-  cout << "Minutes worked out for this activity = " << minutes << endl;
-  cout << "Calories burned in this activity = " << calsBurned << " kcals\n" << endl;
-  return totalCals;
+//Reads assignment scores from the user. Then calculates average score.
+double assignAverage(int numAssigns) {
+  double totalAssignmentScore = 0.0;
+  double assignAverage = 0.0;
+  int i = 0;
+  string readScorePrompt;
+
+  for (i = 1; i <= numAssigns; ++i) {
+    readScorePrompt = "Enter score " + to_string(i) + ": ";
+    totalAssignmentScore += readScore (readScorePrompt);
+  }
+  assignAverage = totalAssignmentScore / numAssigns;
+
+  return assignAverage;
+}
+
+//Takes assignment average score, midterm score, final exam score, and calculates final numerical score. Assignments weighted at 60%, midterm and final exams weighted at 20%.
+double calcFinalScore(double assignAvg, double midterm, double final) {
+  double finalScore = 0.0;
+
+  finalScore += assignAvg * ASSINGMENTS_WEIGHT;
+  finalScore += midterm * EXAMS_WEIGHT;
+  finalScore += final * EXAMS_WEIGHT;
+
+  return finalScore;
+}
+
+//Takes finalScore and returns letter grade.
+char calcLetterGrade(double finalScore) {
+  char finalLetterGrade;
+
+  if (finalScore >= 3.3 && finalScore <= 4.0){
+    finalLetterGrade = 'A';
+  }
+  else if (finalScore >= 2.8 && finalScore < 3.3) {
+    finalLetterGrade = 'B';
+  }
+  else if (finalScore >= 2.0 && finalScore < 2.8) {
+    finalLetterGrade = 'C';
+  }
+  else if (finalScore >= 1.2 && finalScore < 2.0) {
+    finalLetterGrade = 'D';
+  }
+  else {
+    finalLetterGrade = 'F';
+  }
+  return finalLetterGrade;
 }
