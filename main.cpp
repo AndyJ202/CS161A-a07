@@ -2,13 +2,14 @@
 # Author:           Andy Joy
 # Assignment:       Assignment 7
 # Date:             06/01/2026
-# Description:      Calculator to find the fare for the Washington state
-#                   ferries.
-# Input:            Choice (char), numAdults (int), numSeniors (int),
-#                   numYouths (int), and numBikes (int).
-# Output:           Total fare (double) and difference for a free ticket on
-#                   next trip (double).
-# Sources:          
+# Description:      This program calculates the final weighted numerical score 
+#                   and letter grade when given assignment, and exam scores. 
+#                   The program will only take 0-10 assignments using a 4 point 
+#                   grading scale.
+# Input:            userVal (int).
+# Output:           readScorePrompt (string), numericFinalScore (double), 
+#                   finalLetterGrade (char).
+# Sources:          A07 sample code.
 #******************************************************************************/
 #include <iostream>
 #include <iomanip>
